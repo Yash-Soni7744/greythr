@@ -1,0 +1,11 @@
+{
+  "timezone": "Asia/Kolkata",
+  "workdays": [1, 2, 3, 4, 5],
+  "schedule": {
+    "signinTime": "10:15",
+    "signoutTime": "19:45"
+  },
+  "skips": [],
+  "logs": [],
+  "pushSubscriptions": []
+}

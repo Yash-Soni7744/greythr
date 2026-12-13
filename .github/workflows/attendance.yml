@@ -1,0 +1,83 @@
+name: greytHR Attendance Automation
+
+on:
+  schedule:
+    # 10:15 AM IST (04:45 UTC), Monday to Friday
+    # Change "1-5" to "*" if you also want Sign In on weekends
+    - cron: "45 4 * * 1-5"
+    # 7:45 PM IST (14:15 UTC), Monday to Friday
+    - cron: "15 14 * * 1-5"
+
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Attendance action to run"
+        required: true
+        type: choice
+        options:
+          - signin
+          - signout
+        default: signin
+      dry_run:
+        description: "Test login & button detection without clicking"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  mark-attendance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Determine action and run attendance
+        env:
+          GREYTHR_URL: ${{ secrets.GREYTHR_URL }}
+          GREYTHR_USER: ${{ secrets.GREYTHR_USER }}
+          GREYTHR_PASS: ${{ secrets.GREYTHR_PASS }}
+          NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ secrets.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          GH_STATE_TOKEN: ${{ github.token }}
+          GH_STATE_REPO: ${{ github.repository }}
+          GH_STATE_BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            ACTION="${{ github.event.inputs.action }}"
+            DRY_FLAG=""
+            if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+              DRY_FLAG="--dry-run"
+            fi
+          elif [ "${{ github.event.cron }}" = "15 14 * * 1-5" ]; then
+            ACTION="signout"
+            DRY_FLAG=""
+          else
+            ACTION="signin"
+            DRY_FLAG=""
+          fi
+
+          npx tsx scripts/run-attendance.ts --action "$ACTION" $DRY_FLAG
+
+      - name: Upload screenshot artifact (on dry-run or failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: attendance-screenshot
+          path: artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 7
