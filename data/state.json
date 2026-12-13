@@ -1,11 +1,27 @@
 {
   "timezone": "Asia/Kolkata",
-  "workdays": [1, 2, 3, 4, 5],
+  "workdays": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
   "schedule": {
     "signinTime": "10:15",
     "signoutTime": "19:45"
   },
   "skips": [],
-  "logs": [],
+  "logs": [
+    {
+      "id": "2026-12-13-signin-1797184310693",
+      "date": "2026-12-13",
+      "timestamp": "2026-12-13T17:51:50.693Z",
+      "action": "signin",
+      "status": "dry_run",
+      "message": "Dry run succeeded: logged in and detected \"Sign In\" button.",
+      "dryRun": true
+    }
+  ],
   "pushSubscriptions": []
 }
