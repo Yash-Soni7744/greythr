@@ -35,7 +35,14 @@ export async function runGreythrAttendance(
   page.setDefaultTimeout(20000);
 
   try {
-    await page.goto(opts.url, { waitUntil: "domcontentloaded", timeout: 30000 });
+    const parsedUrl = new URL(opts.url);
+    const targetUrl =
+      parsedUrl.pathname.includes("/uas/portal/auth/login") ||
+      parsedUrl.searchParams.has("login_challenge")
+        ? parsedUrl.origin
+        : opts.url;
+
+    await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
 
     // Check if login form is visible
     const userInput = page
