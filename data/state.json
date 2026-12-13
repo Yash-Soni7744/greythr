@@ -23,5 +23,16 @@
       "dryRun": true
     }
   ],
-  "pushSubscriptions": []
+  "pushSubscriptions": [
+    {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/efsNufA1UCc:APA91bH6VuayLCvbUrH3zt5WNvOgWrcAXlRn0oOcoqm6ZeTODEfpXoKwIMYZLqJcQeds1I3XAI3F28irmOWholxNSuriytNXtaiTVmD0cIzibKh-Tyz4qtRvoNVhdX1LTM00rBJBS8xU",
+      "expirationTime": null,
+      "keys": {
+        "p256dh": "BADaphoA2KvRPmWaJWlo6CEFUalFdBqEN268GYQAy4TJXfDBJHo_MduOWJ3He7UJ1pppjZiC4rqvo1DDfl9O55Q",
+        "auth": "HiiwmoTtXktS8RIe8et12g"
+      },
+      "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "createdAt": "2026-12-13T18:09:27.611Z"
+    }
+  ]
 }
