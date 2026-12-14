@@ -143,6 +143,27 @@ export default function HomePage() {
     }
   }
 
+  async function triggerPunchNow(action: "signin" | "signout") {
+    setSubmitting(true);
+    setError("");
+    setReply("");
+    try {
+      const res = await fetch(`/api/cron/${action}`, {
+        method: "POST",
+        headers: passcode ? { "x-passcode": passcode } : {},
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok) throw new Error(data.error || "Failed to trigger punch");
+      setReply(
+        `Triggered ${action === "signin" ? "Sign In" : "Sign Out"} in the cloud — you'll get a push notification in ~1 minute.`
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to trigger punch");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   async function enablePushNotifications() {
     setPushBusy(true);
     setPushStatusMsg("");
@@ -350,6 +371,22 @@ export default function HomePage() {
             onClick={() => sendCommand("Cancel skip today")}
           >
             Resume Today
+          </button>
+          <button
+            type="button"
+            className="btnQuick"
+            disabled={submitting}
+            onClick={() => triggerPunchNow("signin")}
+          >
+            Punch Sign In Now
+          </button>
+          <button
+            type="button"
+            className="btnQuick"
+            disabled={submitting}
+            onClick={() => triggerPunchNow("signout")}
+          >
+            Punch Sign Out Now
           </button>
         </div>
       </section>

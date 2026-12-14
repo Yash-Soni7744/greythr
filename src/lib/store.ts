@@ -372,3 +372,17 @@ export function removePushSubscriptionsByEndpoint(
   );
   return state;
 }
+
+export function hasCompletedActionForDate(
+  state: AttendanceState,
+  dateStr: string,
+  action: AttendanceAction
+): boolean {
+  return state.logs.some(
+    (l) =>
+      l.date === dateStr &&
+      l.action === action &&
+      !l.dryRun &&
+      (l.status === "success" || l.status === "already_done" || l.status === "skipped")
+  );
+}

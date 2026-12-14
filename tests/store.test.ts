@@ -94,3 +94,43 @@ test("applyParsedCommand persists skips to local JSON file", async () => {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });
+
+import { hasCompletedActionForDate } from "../src/lib/store.ts";
+
+test("hasCompletedActionForDate ignores dry_run and failed runs but catches completed runs", () => {
+  const state = createDefaultState();
+  state.logs = [
+    {
+      id: "1",
+      date: "2026-12-14",
+      timestamp: "2026-12-14T04:45:00.000Z",
+      action: "signin",
+      status: "dry_run",
+      message: "Dry run",
+      dryRun: true,
+    },
+    {
+      id: "2",
+      date: "2026-12-14",
+      timestamp: "2026-12-14T04:46:00.000Z",
+      action: "signout",
+      status: "failed",
+      message: "Error",
+    },
+  ];
+
+  assert.equal(hasCompletedActionForDate(state, "2026-12-14", "signin"), false);
+  assert.equal(hasCompletedActionForDate(state, "2026-12-14", "signout"), false);
+
+  state.logs.unshift({
+    id: "3",
+    date: "2026-12-14",
+    timestamp: "2026-12-14T04:47:00.000Z",
+    action: "signin",
+    status: "success",
+    message: "Done",
+  });
+
+  assert.equal(hasCompletedActionForDate(state, "2026-12-14", "signin"), true);
+  assert.equal(hasCompletedActionForDate(state, "2026-12-14", "signout"), false);
+});

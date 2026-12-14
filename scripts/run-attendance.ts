@@ -6,6 +6,7 @@ import { sendWebPushToState } from "../src/lib/push.ts";
 import {
   appendLogToState,
   checkSkipForDate,
+  hasCompletedActionForDate,
   loadState,
   removePushSubscriptionsByEndpoint,
   updateState,
@@ -70,6 +71,11 @@ async function main() {
   console.log(`[attendance] Running ${label} for ${todayStr} (dryRun=${dryRun})`);
 
   const state = await loadState();
+  if (!dryRun && hasCompletedActionForDate(state, todayStr, action)) {
+    console.log(`[attendance] ${label} already completed or skipped for ${todayStr}; skipping duplicate trigger.`);
+    return;
+  }
+
   const skipCheck = checkSkipForDate(state, todayStr, action);
 
   if (skipCheck.skip && !dryRun) {
