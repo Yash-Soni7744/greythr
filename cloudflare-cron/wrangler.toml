@@ -1,0 +1,9 @@
+name = "greythr-cron-trigger"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+crons = [
+  "44 4 * * 1-5",  # 10:14 AM IST (04:44 UTC) Mon-Fri -> Sign In around 10:15 AM IST
+  "14 14 * * 1-5"  # 7:44 PM IST (14:14 UTC) Mon-Fri -> Sign Out around 7:45 PM IST
+]
