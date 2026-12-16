@@ -1,12 +1,3 @@
 {
-  "crons": [
-    {
-      "path": "/api/cron/signin",
-      "schedule": "45 4 * * 1-5"
-    },
-    {
-      "path": "/api/cron/signout",
-      "schedule": "15 14 * * 1-5"
-    }
-  ]
+  "crons": []
 }

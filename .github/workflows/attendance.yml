@@ -1,12 +1,8 @@
 name: greytHR Attendance Automation
 
 on:
-  schedule:
-    # 10:13 AM IST (04:43 UTC), Monday to Friday (off-peak minute avoids :45 queue spike)
-    - cron: "43 4 * * 1-5"
-    # 7:43 PM IST (14:13 UTC), Monday to Friday
-    - cron: "13 14 * * 1-5"
-
+  # Triggered exclusively by Cloudflare Worker (cloudflare-cron/wrangler.toml)
+  # at exact 10:14 AM & 7:44 PM IST Mon-Fri, or manually from the PWA / GitHub UI.
   workflow_dispatch:
     inputs:
       action:
@@ -56,18 +52,10 @@ jobs:
           GH_STATE_REPO: ${{ github.repository }}
           GH_STATE_BRANCH: ${{ github.ref_name }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            ACTION="${{ github.event.inputs.action }}"
-            DRY_FLAG=""
-            if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-              DRY_FLAG="--dry-run"
-            fi
-          elif [ "${{ github.event.cron }}" = "13 14 * * 1-5" ]; then
-            ACTION="signout"
-            DRY_FLAG=""
-          else
-            ACTION="signin"
-            DRY_FLAG=""
+          ACTION="${{ github.event.inputs.action || 'signin' }}"
+          DRY_FLAG=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
           fi
 
           npx tsx scripts/run-attendance.ts --action "$ACTION" $DRY_FLAG
