@@ -1,7 +1,7 @@
 export default {
   async scheduled(controller, env, ctx) {
     const action = controller.cron === "14 14 * * 1-5" ? "signout" : "signin";
-    const repo = env.GH_STATE_REPO || "Yash-Soni7744/greythr-attendance-automation";
+    const repo = env.GH_STATE_REPO || "Yash-Soni7744/greythr";
     const branch = env.GH_STATE_BRANCH || "main";
 
     if (!env.GH_STATE_TOKEN) {
