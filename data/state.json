@@ -14,6 +14,15 @@
   "skips": [],
   "logs": [
     {
+      "id": "2026-12-22-signout-1797948921389",
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22T14:15:21.389Z",
+      "action": "signout",
+      "status": "success",
+      "message": "Sign Out completed successfully on greytHR.",
+      "dryRun": false
+    },
+    {
       "id": "2026-12-22-signin-1797914731278",
       "date": "2026-12-22",
       "timestamp": "2026-12-22T04:45:31.278Z",
