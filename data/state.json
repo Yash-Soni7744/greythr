@@ -11,7 +11,78 @@
     "signinTime": "10:15",
     "signoutTime": "19:45"
   },
-  "skips": [],
+  "skips": [
+    {
+      "date": "2026-12-26",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2026-12-27",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2026-12-28",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2026-12-29",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2026-12-30",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2026-12-31",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2027-01-01",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2027-01-02",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2027-01-03",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    },
+    {
+      "date": "2027-01-04",
+      "scope": "both",
+      "reason": "manual skip",
+      "sourceText": "Skip from today to 4th January 2027",
+      "createdAt": "2026-12-26T03:32:35.169Z"
+    }
+  ],
   "logs": [
     {
       "id": "2026-12-24-signout-1798121750731",
