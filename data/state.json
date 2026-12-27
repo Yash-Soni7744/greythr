@@ -85,6 +85,14 @@
   ],
   "logs": [
     {
+      "id": "2026-12-27-signout-1798380925231",
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27T14:15:25.004Z",
+      "action": "signout",
+      "status": "skipped",
+      "message": "Skipped Sign Out on Sun, 27 Dec, 2026 (non-working day (weekend))."
+    },
+    {
       "id": "2026-12-27-signin-1798346726785",
       "date": "2026-12-27",
       "timestamp": "2026-12-27T04:45:26.537Z",
