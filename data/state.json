@@ -85,6 +85,14 @@
   ],
   "logs": [
     {
+      "id": "2026-12-31-signin-1798692315766",
+      "date": "2026-12-31",
+      "timestamp": "2026-12-31T04:45:15.524Z",
+      "action": "signin",
+      "status": "skipped",
+      "message": "Skipped Sign In on Thu, 31 Dec, 2026 (manual skip)."
+    },
+    {
       "id": "2026-12-30-signout-1798641117633",
       "date": "2026-12-30",
       "timestamp": "2026-12-30T14:31:57.371Z",
